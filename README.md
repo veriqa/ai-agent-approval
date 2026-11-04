@@ -9,6 +9,11 @@ The sample pairs a support agent, written in each of these languages, with the
 [Veriqa](https://veriqa.app) approval server from its published Docker image. The agent calls Veriqa over a plain
 HTTPS API, so the same gate fits any stack and any agent framework.
 
+<p align="center">
+  <img src="./media/en-telegram-confirm.webp" width="800" alt="Confirming an action in Telegram: the app shows a QR code for the action, the phone camera scans it, the person answers the request in Telegram, and the answer goes back to the app." /><br />
+  <sub>What the person sees, shown on deleting a project; in this sample the request is a refund.</sub>
+</p>
+
 ## What you get
 
 The agent handles a refund ticket with a fixed set of three tools, like any agent a team builds
@@ -153,6 +158,25 @@ with your phone, tap **Start** in the bot and answer.
 type is declared in the client entry: one the client does not declare is refused with
 `action_type_unknown`. The stand runs in the `Development` environment: tokens and transactions live
 in memory, so they are lost on restart. It is a local stand, not a deployment.
+
+## Other channels, such as WhatsApp
+
+Telegram is only the channel this stand starts with. To ask through WhatsApp or another channel as well,
+add its settings as [Channels](https://veriqa.app/docs/guides/channels#whatsapp) describes: the section
+`Veriqa:Channels:WhatsApp` goes in `built-in/veriqa.json`, its secrets through `.env` and
+`built-in/docker-compose.yml`, the same way as the Telegram token. The agent's code does not change:
+with more than one channel on, `channel_entry` leads to a Veriqa page where the person picks a channel.
+WhatsApp delivers the answers to a webhook, so the stand then needs a public HTTPS address.
+
+<p align="center">
+  <img src="./media/en-whatsapp-confirm.webp" width="800" alt="Confirming a purchase in WhatsApp: the app shows a QR code, the phone camera scans it, the person sends a ready-made message, taps Confirm, and the answer goes back to the app." /><br />
+  <sub>In WhatsApp the person first sends a ready-made message, then confirms.</sub>
+</p>
+
+<p align="center">
+  <img src="./media/en-messenger-confirm.webp" width="800" alt="Confirming a purchase in Messenger: the app shows a QR code for a $99 plan, the phone camera scans it, the person confirms in Messenger, and the chat replies &quot;Purchase confirmed&quot;." /><br />
+  <sub>A purchase confirmed in Messenger: a $99 plan, one tap.</sub>
+</p>
 
 ## Going further
 
