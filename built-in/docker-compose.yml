@@ -11,7 +11,7 @@ name: ai-agent-approval
 
 services:
   veriqa:
-    image: veriqa/veriqa:0.7.1
+    image: veriqa/veriqa
     restart: unless-stopped
     ports:
       - "8443:8443"
